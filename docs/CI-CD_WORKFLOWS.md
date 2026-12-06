@@ -16,7 +16,7 @@ This document explains the Continuous Integration and Continuous Deployment (CI/
 3. **Build**: Builds production-ready Docker images and automatically pushes them to the GitHub Container Registry (GHCR), tagging them with the Git commit SHA for reliable version control.
 
 **Manual Execution**:
-To run this workflow manually, go to the Actions tab, select "BrainBytes CI/CD", and click "Run workflow".
+To run this workflow manually, go to the Actions tab in the project's GitHub repository, select "BrainBytes CI/CD", and click "Run workflow".
 
 </br>
 
@@ -77,3 +77,12 @@ If you encounter issues with the CI/CD setup:
 1. Check the Actions tab for detailed logs
 2. Consult the GitHub Actions documentation
 3. Contact the repository maintainers 
+
+</br>
+
+## Quick Resources
+
+| Resource | File / Link |
+|----------|-------------|
+| Application Testing Approach | [`TESTING`](TESTING.md) |
+| GHCR | [GitHub Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) |

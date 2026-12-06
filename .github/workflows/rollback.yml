@@ -29,17 +29,21 @@ jobs:
       - name: Rollback backend
         if: github.event.inputs.service == 'backend' || github.event.inputs.service == 'both'
         run: |
+          set -e
+          OWNER_LOWER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
           echo "Rolling back backend to image tag: ${{ github.event.inputs.image_tag }}"
-          # Render requires the full image URL to be URL-encoded (?imgURL=...)
-          curl -X POST "${{ secrets.RENDER_BACKEND_DEPLOY_HOOK }}&imgURL=ghcr.io%2F${{ github.repository_owner }}%2Fbrainbytes-backend%3A${{ github.event.inputs.image_tag }}"
+          curl -X POST "${{ secrets.RENDER_BACKEND_DEPLOY_HOOK }}&imgURL=ghcr.io%2F${OWNER_LOWER}%2Fbrainbytes-backend%3A${{ github.event.inputs.image_tag }}"
 
       - name: Rollback frontend
         if: github.event.inputs.service == 'frontend' || github.event.inputs.service == 'both'
         run: |
+          set -e
+          OWNER_LOWER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
           echo "Rolling back frontend to image tag: ${{ github.event.inputs.image_tag }}"
-          curl -X POST "${{ secrets.RENDER_FRONTEND_DEPLOY_HOOK }}&imgURL=ghcr.io%2F${{ github.repository_owner }}%2Fbrainbytes-frontend%3A${{ github.event.inputs.image_tag }}"
+          curl -X POST "${{ secrets.RENDER_FRONTEND_DEPLOY_HOOK }}&imgURL=ghcr.io%2F${OWNER_LOWER}%2Fbrainbytes-frontend%3A${{ github.event.inputs.image_tag }}"
 
       - name: Verify Live Backend Deployment
+        if: github.event.inputs.service == 'backend' || github.event.inputs.service == 'both'
         run: |
           echo "Waiting for Backend to spin up on Render..."
           for i in {1..12}; do 
@@ -58,6 +62,7 @@ jobs:
           exit 1
 
       - name: Verify Live Frontend Deployment
+        if: github.event.inputs.service == 'frontend' || github.event.inputs.service == 'both'
         run: |
           echo "Waiting for Frontend to spin up on Render..."
           for i in {1..12}; do
