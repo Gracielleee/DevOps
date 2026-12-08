@@ -30,6 +30,7 @@ describe("Main Core Index Page Chat Tests", () => {
     render(<IndexPage authHeader={null} onLogout={jest.fn()} setGlobalError={jest.fn()} />);
     
     expect(screen.getByText(/BrainBytes/i)).toBeInTheDocument();
+    expect(screen.getByRole("note")).toHaveTextContent(/Hugging Face inference access/i);
     expect(screen.getByText(/Guest user/i)).toBeInTheDocument();
 
     await waitFor(() => {
