@@ -4,6 +4,8 @@
 ## Project Overview
 BrainBytes is an AI-powered tutoring platform designed to provide accessible academic assistance to Filipino students. This project implements the platform using modern **DevOps** practices and containerization.
 
+> Note: Unfortunately, the Hugging Face API no longer offers free-tier inference, thus, the AI chat feature does not return real AI responses anymore. Displayed "AI" responses are fallback only. However, the other parts of the project remains functional.
+
 </br> 
 
 See the architecture below: 
