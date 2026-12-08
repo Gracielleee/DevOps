@@ -183,7 +183,7 @@ export default function AuthPage({ mode, onLoginSuccess, setGlobalError }) {
             fontSize: "14px",
           }}
         >
-          BrainBytes Cognitive Architecture Platform
+          BrainBytes AI Tutoring Platform
         </p>
 
         <form onSubmit={handleSubmit}>

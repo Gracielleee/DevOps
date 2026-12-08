@@ -39,7 +39,7 @@ export default function Sidebar({ authHeader, onLogout }) {
             fontWeight: "bold",
           }}
         >
-          DevOps Platform
+          {/* YOUR PERSONAL AI TUTOR */}
         </span>
       </div>
 

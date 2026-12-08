@@ -175,7 +175,7 @@ export default function MaterialsPage({
       >
         <div>
           <h1 style={{ margin: "0 0 5px 0", color: "#0f172a" }}>
-            📚 Learning Materials Repositories
+            📚 Learning Materials
           </h1>
           <p style={{ margin: 0, color: "#64748b" }}>
             Manage course files and curriculum notes.
@@ -314,7 +314,7 @@ export default function MaterialsPage({
                     fontSize: "15px",
                     outline: "none",
                   }}
-                  placeholder="e.g., Week 3 container tuning specs"
+                  placeholder="e.g., DevOps Fundamentals"
                   required
                 />
               </div>
@@ -350,7 +350,7 @@ export default function MaterialsPage({
                     resize: "vertical",
                     outline: "none",
                   }}
-                  placeholder="Provide summary context logs here..."
+                  placeholder="..."
                   required
                 ></textarea>
               </div>
@@ -369,7 +369,7 @@ export default function MaterialsPage({
                     cursor: "pointer",
                   }}
                 >
-                  {isEditing ? "Update Document" : "Commit Entry"}
+                  {isEditing ? "Update Document" : "Save Entry"}
                 </button>
                 {isEditing && (
                   <button
@@ -405,11 +405,11 @@ export default function MaterialsPage({
             >
               {loadingMaterials ? (
                 <p style={{ color: "#64748b", textAlign: "center" }}>
-                  Loading resources network logs...
+                  Loading resources...
                 </p>
               ) : materials.length === 0 ? (
                 <p style={{ color: "#64748b", textAlign: "center" }}>
-                  No repository materials matching criteria.
+                  No learning materials found.
                 </p>
               ) : (
                 materials.map((item) => {

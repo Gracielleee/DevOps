@@ -75,7 +75,8 @@ describe("Frontend AuthForm Tests", () => {
     fetchMock.mockImplementationOnce(() =>
       Promise.resolve({
         ok: false,
-        json: () => Promise.resolve({ message: "Invalid credentials provided" }),
+        status: 401,
+        json: () => Promise.resolve({ message: "Invalid email or password" }),
       })
     );
 
@@ -91,10 +92,10 @@ describe("Frontend AuthForm Tests", () => {
     fireEvent.click(screen.getByRole("button", { name: /sign in/i }));
 
     await waitFor(() => {
-      expect(screen.getByTestId("mock-toast")).toHaveTextContent("Invalid credentials provided");
+      expect(screen.getByTestId("mock-toast")).toHaveTextContent("Invalid email or password");
     });
 
-    expect(errorSpy).toHaveBeenCalledWith("Login failed:", "Invalid credentials provided");
+    expect(errorSpy).toHaveBeenCalledWith("Login failed:", "Invalid email or password");
 
     errorSpy.mockRestore();
   });

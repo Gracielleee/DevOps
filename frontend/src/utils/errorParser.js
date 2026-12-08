@@ -27,7 +27,7 @@ export const parseApiError = (error) => {
 
   // Handle Auth Errors (401)
   if (status === 401) {
-    return { summary: "Session expired. Please log in again.", fieldErrors };
+    return { summary: data.message || "Invalid email or password.", fieldErrors };
   }
 
   // Handle Generic Server Errors (500, etc.)
